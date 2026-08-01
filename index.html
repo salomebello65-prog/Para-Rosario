@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Rosario ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:linear-gradient(180deg,#0c0c14,#181622,#251f30);
+overflow:hidden;
+font-family:'Cormorant Garamond',serif;
+
+}
+
+#background{
+
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-5;
+
+}
+
+.star{
+
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+
+}
+
+@keyframes twinkle{
+
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+
+}
+
+#envelopeContainer{
+
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+#envelope{
+
+width:340px;
+height:230px;
+position:relative;
+cursor:pointer;
+transition:1s;
+
+}
+
+.back{
+
+position:absolute;
+width:100%;
+height:100%;
+background:#efe4d2;
+border-radius:10px;
+
+}
+
+.flap{
+
+position:absolute;
+width:100%;
+height:120px;
+background:#e8dac2;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:1s;
+z-index:5;
+
+}
+
+.seal{
+
+position:absolute;
+left:50%;
+top:80px;
+transform:translateX(-50%);
+width:65px;
+height:65px;
+border-radius:50%;
+background:#9f1d2b;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+color:white;
+z-index:8;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+#letter{
+
+position:absolute;
+left:50%;
+top:60%;
+transform:translate(-50%,50%);
+width:760px;
+max-width:90%;
+height:80vh;
+background:#fffdf8;
+border-radius:20px;
+padding:60px;
+overflow:auto;
+display:none;
+box-shadow:0 20px 70px rgba(0,0,0,.4);
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+font-size:62px;
+text-align:center;
+margin-bottom:30px;
+color:#7d1538;
+
+}
+
+p{
+
+font-size:25px;
+line-height:1.8;
+margin-bottom:25px;
+color:#333;
+
+}
+
+.signature{
+
+margin-top:50px;
+text-align:right;
+font-family:'Great Vibes',cursive;
+font-size:46px;
+
+}
+
+#continue{
+
+display:block;
+margin:50px auto;
+padding:18px 40px;
+border:none;
+border-radius:50px;
+background:#8b1735;
+color:white;
+font-size:22px;
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<div id="envelopeContainer">
+
+<div id="envelope">
+
+<div class="back"></div>
+
+<div class="flap" id="flap"></div>
+
+<div class="seal" id="seal">❤</div>
+
+</div>
+
+</div>
+
+<div id="letter">
+
+<h1>Rosario</h1>
+
+<p>
+No sé si alguna vez te preguntaste por qué los lirios siempre me han parecido tan especiales...
+</p>
+
+<p>
+Desde que llegaste a mi vida entendí que hay personas que no se olvidan...
+</p>
+
+<p>
+No escribo esto para pedirte nada...
+</p>
+
+<p>
+No sé cuánto tarde la vida en volver a cruzar nuestros caminos...
+</p>
+
+<p>
+Mientras tanto seguiré creyendo...
+</p>
+
+<p class="signature">
+Con todo mi amor,<br>
+Siempre yo.
+</p>
+
+<button id="continue">
+
+Siempre habrá un lugar para ti en mi corazón
+
+</button>
+</div>
+
+<script>
+
+const seal = document.getElementById("seal");
+const flap = document.getElementById("flap");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const background = document.getElementById("background");
+
+for(let i=0;i<180;i++){
+
+    let star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"%";
+
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=Math.random()*5+"s";
+
+    background.appendChild(star);
+
+}
+
+seal.onclick=function(){
+
+    flap.style.transform="rotateX(180deg)";
+
+    setTimeout(()=>{
+
+        envelope.style.opacity="0";
+
+    },900);
+
+    setTimeout(()=>{
+
+        letter.style.display="block";
+
+        letter.animate([
+
+            {transform:"translate(-50%,60%)",opacity:0},
+
+            {transform:"translate(-50%,0%)",opacity:1}
+
+        ],{
+
+            duration:1200,
+
+            fill:"forwards",
+
+            easing:"ease"
+
+        });
+
+    },1200);
+
+}
+
+</script>
+
+</body>
+</html>
